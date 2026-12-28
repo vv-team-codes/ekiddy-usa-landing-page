@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="ekiddy turns your child's photo into a magical personalized animated adventure where they become the star. One photo. Their face. Their name. Their adventure.">
+<meta name="description" content="Every child has a story worth telling. With ekiddy, create magical personalized stories, picture books, comics and animated movies starring your child.">
 <link rel="icon" href="data:,">
-<title>ekiddy — Make Your Child the Hero of Their Own Story</title>
+<title>ekiddy — Every Child Has a Story Worth Telling</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,600&display=swap" rel="stylesheet">
@@ -376,6 +376,49 @@ footer h4{font-family:"Fredoka",sans-serif;color:#fff;font-size:1.06rem;margin:0
 .consent-note b{color:#fff}
 .sticky-cta{display:none}
 
+
+/* ---------- Story gallery ---------- */
+.gallery{padding:104px 0;background:linear-gradient(180deg,#12073f,#0a052e 58%,#150a4a)}
+.gallery-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:24px}
+.story-card{grid-column:span 2;border-radius:26px;overflow:hidden;background:var(--card);border:1px solid var(--line);
+  box-shadow:var(--shadow);backdrop-filter:blur(10px);display:flex;flex-direction:column;
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.story-card:nth-child(1),.story-card:nth-child(2){grid-column:span 3}
+.story-card:hover{transform:translateY(-7px);border-color:rgba(244,114,182,.65);box-shadow:0 30px 56px -24px rgba(0,0,0,.9),0 0 44px -8px rgba(236,72,153,.5)}
+.story-cover{position:relative;aspect-ratio:16/9;overflow:hidden;background:#12073f}
+.story-card:nth-child(1) .story-cover,.story-card:nth-child(2) .story-cover{aspect-ratio:16/8.2}
+.story-cover img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.story-card:hover .story-cover img{transform:scale(1.06)}
+.story-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 52%,rgba(6,3,28,.72))}
+.story-cat{position:absolute;top:14px;left:14px;z-index:2;background:rgba(8,4,34,.85);border:1px solid rgba(251,191,36,.55);
+  color:var(--gold2);font-weight:900;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;padding:7px 13px;border-radius:999px}
+.story-body{padding:23px 25px 25px;display:flex;flex-direction:column;gap:9px;flex:1}
+.story-body h3{font-size:1.42rem}
+.story-body p{color:var(--muted);font-weight:600;font-size:.97rem;flex:1}
+.story-preview{align-self:flex-start;display:inline-flex;align-items:center;gap:9px;min-height:47px;padding:11px 22px;border-radius:999px;
+  border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);color:#fff;font-family:"Fredoka",sans-serif;
+  font-weight:600;font-size:.98rem;cursor:pointer;transition:all .2s}
+.story-preview:hover{background:linear-gradient(100deg,var(--violet),var(--pink));border-color:transparent;box-shadow:var(--glow-pink);transform:translateY(-2px)}
+.story-preview .play{width:24px;height:24px;border-radius:50%;background:#fff;color:var(--midnight);display:grid;place-items:center;font-size:.6rem;padding-left:2px}
+
+/* ---------- Feature showcase ---------- */
+.features{padding:108px 0;background:linear-gradient(180deg,#150a4a,#0a052e 58%,#1b0b57)}
+.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.feature-card{border-radius:29px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
+  backdrop-filter:blur(10px);display:flex;flex-direction:column;transition:transform .25s ease,border-color .25s ease}
+.feature-card:hover{transform:translateY(-7px);border-color:rgba(244,114,182,.65)}
+.feature-visual{position:relative;aspect-ratio:16/8.6;background-size:cover;background-position:center}
+.feature-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(6,3,28,.66))}
+.feature-tag{position:absolute;left:18px;bottom:16px;z-index:2;font-weight:900;letter-spacing:.16em;text-transform:uppercase;
+  font-size:.74rem;color:var(--gold)}
+.feature-body{padding:27px 29px 29px;display:flex;flex-direction:column;gap:11px;flex:1}
+.feature-body h3{font-size:1.62rem}
+.feature-body p{color:var(--muted);font-weight:600;flex:1}
+.feature-body .btn{align-self:flex-start;min-height:51px;padding:12px 27px;font-size:1rem}
+.nav-signin{color:rgba(255,255,255,.92);text-decoration:none;font-weight:900;font-size:.98rem;padding:10px 4px;margin-left:auto;white-space:nowrap}
+.nav-signin:hover{color:#fff;text-shadow:0 0 14px rgba(244,114,182,.9)}
+.nav-links{margin-left:0}
+
 /* ---------- Responsive ---------- */
 @media(max-width:1020px){
   .hero-grid{grid-template-columns:1fr;gap:66px}
@@ -385,13 +428,14 @@ footer h4{font-family:"Fredoka",sans-serif;color:#fff;font-size:1.06rem;margin:0
   .step-grid,.price-grid{grid-template-columns:1fr 1fr}
   .price-card.featured{transform:none}
   .why-grid{grid-template-columns:1fr 1fr}
-  .transform-grid,.demo-card{grid-template-columns:1fr}
+  .transform-grid,.demo-card,.feature-grid{grid-template-columns:1fr}
+  .story-card,.story-card:nth-child(1),.story-card:nth-child(2){grid-column:span 3}
   .demo-poster{min-height:445px;order:-1}
   .thumb-row{grid-template-columns:repeat(3,1fr)}
   .foot-grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:760px){
-  .nav-links,.nav .btn{display:none}
+  .nav-links,.nav .btn,.nav-signin{display:none}
   .burger{display:block}
   .hero{padding-top:122px}
   .moon{width:52px;height:52px;top:88px;right:14px;opacity:.85}
@@ -399,6 +443,8 @@ footer h4{font-family:"Fredoka",sans-serif;color:#fff;font-size:1.06rem;margin:0
   .hero-ctas .btn{flex:1 1 100%}
   .chip-a{left:6px}.chip-b{right:6px}.chip-c{left:6px}
   .step-grid,.price-grid,.why-grid{grid-template-columns:1fr}
+  .story-card,.story-card:nth-child(1),.story-card:nth-child(2){grid-column:span 6}
+  .story-cover,.story-card:nth-child(1) .story-cover,.story-card:nth-child(2) .story-cover{aspect-ratio:16/9}
   .thumb-row{grid-template-columns:repeat(2,1fr);gap:12px}
   .thumb:last-child{grid-column:span 2;aspect-ratio:16/7}
   .player{border-radius:22px;border-width:2px}
@@ -433,22 +479,25 @@ footer h4{font-family:"Fredoka",sans-serif;color:#fff;font-size:1.06rem;margin:0
   <div class="wrap nav-inner">
     <a class="logo" href="#top" aria-label="ekiddy home"><span class="star">✦</span><span>e<em>kiddy</em></span></a>
     <nav class="nav-links" aria-label="Main">
-      <a href="#adventures">Watch</a>
-      <a href="#how">How It Works</a>
-      <a href="#demo">Try the Demo</a>
+      <a href="#top">Home</a>
+      <a href="#adventures">Explore</a>
+      <a href="#features">Features</a>
+      <a href="#stories">Stories</a>
       <a href="#pricing">Pricing</a>
-      <a href="#faq">FAQ</a>
     </nav>
-    <a class="btn btn-primary" href="https://ekiddy.com/">Create Your Movie</a>
+    <a class="nav-signin" href="https://ekiddy.com/">Sign In</a>
+    <a class="btn btn-primary" href="https://ekiddy.com/">Get Started</a>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
   </div>
   <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
-    <a href="#adventures">Watch the Adventures</a>
-    <a href="#how">How It Works</a>
-    <a href="#demo">Try the Demo</a>
+    <a href="#top">Home</a>
+    <a href="#adventures">Explore</a>
+    <a href="#features">Features</a>
+    <a href="#stories">Stories</a>
     <a href="#pricing">Pricing</a>
     <a href="#faq">FAQ</a>
-    <a href="https://ekiddy.com/">Create Your Movie →</a>
+    <a href="https://ekiddy.com/">Sign In</a>
+    <a href="https://ekiddy.com/">Get Started →</a>
   </nav>
 </header>
 
@@ -460,16 +509,16 @@ footer h4{font-family:"Fredoka",sans-serif;color:#fff;font-size:1.06rem;margin:0
   <div class="clouds" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wrap hero-grid">
     <div>
-      <span class="badge"><span class="dot"></span>PERSONALIZED AI ANIMATED MOVIES</span>
-      <h1>Make Your Child the <span class="grad">Hero of Their Own Story</span></h1>
-      <p class="lede">One photo. Their face. Their name. Their adventure. Discover the magic of a movie made just for them.</p>
+      <span class="badge"><span class="dot"></span>✦ PERSONALIZED STORIES, BOOKS &amp; MOVIES FOR KIDS</span>
+      <h1>Every Child Has a <span class="grad">Story Worth Telling.</span></h1>
+      <p class="lede">Bring imagination to life with EKIDDY. Create magical stories, beautiful picture books and unforgettable adventures for your little ones.</p>
       <div class="hero-ctas">
-        <a class="btn btn-primary" href="https://ekiddy.com/">✦ Create Your Child&rsquo;s Movie</a>
-        <button class="btn btn-ghost" type="button" data-play-video="space"><span class="play">▶</span> Watch the Magic</button>
+        <a class="btn btn-primary" href="https://ekiddy.com/">✦ Start Creating</a>
+        <a class="btn btn-ghost" href="#stories"><span class="play">▶</span> Explore Stories</a>
       </div>
       <div class="trust">
-        <span><span class="tick">✓</span> Personalized for Your Child</span>
-        <span><span class="tick">✓</span> Magical Animated Adventures</span>
+        <span><span class="tick">✓</span> Personalized With Their Photo &amp; Name</span>
+        <span><span class="tick">✓</span> Storybooks, Comics &amp; Movies</span>
         <span><span class="tick">✓</span> Made for Families</span>
       </div>
     </div>
@@ -480,7 +529,7 @@ footer h4{font-family:"Fredoka",sans-serif;color:#fff;font-size:1.06rem;margin:0
       </div>
       <div class="chip chip-a"><span class="ic">📸</span> One Photo</div>
       <div class="chip chip-b"><span class="ic">★</span> Their Name in the Story</div>
-      <div class="chip chip-c"><span class="ic">▶</span> Their Very Own Movie</div>
+      <div class="chip chip-c"><span class="ic">▶</span> Books, Comics &amp; Movies</div>
     </div>
   </div>
   <div class="benefit-strip" aria-label="What makes it personal">
@@ -489,7 +538,7 @@ footer h4{font-family:"Fredoka",sans-serif;color:#fff;font-size:1.06rem;margin:0
       <span>Their <b>Face.</b></span>
       <span>Their <b>Name.</b></span>
       <span>Their <b>Adventure.</b></span>
-      <span>A Magical <b>Animated Movie.</b></span>
+      <span>A Magical <b>Story.</b></span>
     </div>
   </div>
 </section>
@@ -500,8 +549,8 @@ footer h4{font-family:"Fredoka",sans-serif;color:#fff;font-size:1.06rem;margin:0
   <div class="particles" data-particles="10" aria-hidden="true"></div>
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow">Movie Showcase</span>
-      <h2>Imagine Them as the Star</h2>
+      <span class="eyebrow">Cinematic Video Showcase</span>
+      <h2>Watch Their Stories Come Alive</h2>
       <p>Real sample scenes from ekiddy adventures — the same little hero in every world. Press play, then pick another adventure below.</p>
     </div>
     <div class="player-shell">
@@ -523,7 +572,77 @@ footer h4{font-family:"Fredoka",sans-serif;color:#fff;font-size:1.06rem;margin:0
       </div>
     </div>
     <div class="thumb-row" id="thumbRow" role="group" aria-label="Choose an adventure video"></div>
-    <p class="showcase-note">Sample scenes with a sample hero. Your child&rsquo;s movie stars your child — created from their photo and name on ekiddy.com.</p>
+    <p class="showcase-note">Sample scenes with a sample hero. Your child&rsquo;s story stars your child — created from their photo and name on ekiddy.com.</p>
+  </div>
+</section>
+
+<!-- ============ STORY GALLERY ============ -->
+<section class="gallery sky" id="stories">
+  <div class="stars" data-stars="70" aria-hidden="true"></div>
+  <div class="particles" data-particles="10" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Story Gallery</span>
+      <h2>Discover a World of Imagination</h2>
+      <p>Five worlds, one little hero. Preview a story scene, then imagine your child at the center of it.</p>
+    </div>
+    <div class="gallery-grid">
+      <article class="story-card reveal">
+        <div class="story-cover">
+          <img src="https://vv-team-codes.github.io/ekiddy-usa-landing-page/assets/posters/magical-kingdom.webp" alt="Magical Kingdom story cover artwork" loading="lazy">
+          <span class="story-cat">Magical Fantasy</span>
+        </div>
+        <div class="story-body">
+          <h3>Magical Kingdom</h3>
+          <p>A glowing castle, friendly fantasy creatures, and the first step of a brand-new adventure.</p>
+          <button class="story-preview" type="button" data-play-video="kingdom"><span class="play">▶</span> Preview Story</button>
+        </div>
+      </article>
+      <article class="story-card reveal">
+        <div class="story-cover">
+          <img src="https://vv-team-codes.github.io/ekiddy-usa-landing-page/assets/posters/space-adventure.webp" alt="Space Adventure story cover artwork" loading="lazy">
+          <span class="story-cat">Space Exploration</span>
+        </div>
+        <div class="story-body">
+          <h3>Space Adventure</h3>
+          <p>A young astronaut journeys past colorful planets into a magical universe.</p>
+          <button class="story-preview" type="button" data-play-video="space"><span class="play">▶</span> Preview Story</button>
+        </div>
+      </article>
+      <article class="story-card reveal">
+        <div class="story-cover">
+          <img src="https://vv-team-codes.github.io/ekiddy-usa-landing-page/assets/posters/superhero-adventure.webp" alt="Superhero Adventure story cover artwork" loading="lazy">
+          <span class="story-cat">Superhero Action</span>
+        </div>
+        <div class="story-body">
+          <h3>Superhero Adventure</h3>
+          <p>Cape on, city saved — a fun, family-friendly mission for a little hero.</p>
+          <button class="story-preview" type="button" data-play-video="superhero"><span class="play">▶</span> Preview Story</button>
+        </div>
+      </article>
+      <article class="story-card reveal">
+        <div class="story-cover">
+          <img src="https://vv-team-codes.github.io/ekiddy-usa-landing-page/assets/posters/dinosaur-world.webp" alt="Dinosaur World story cover artwork" loading="lazy">
+          <span class="story-cat">Prehistoric Adventure</span>
+        </div>
+        <div class="story-body">
+          <h3>Dinosaur World</h3>
+          <p>Friendly dinosaurs and beautiful landscapes in a magical prehistoric world.</p>
+          <button class="story-preview" type="button" data-play-video="dino"><span class="play">▶</span> Preview Story</button>
+        </div>
+      </article>
+      <article class="story-card reveal">
+        <div class="story-cover">
+          <img src="https://vv-team-codes.github.io/ekiddy-usa-landing-page/assets/posters/underwater-adventure.webp" alt="Underwater Adventure story cover artwork" loading="lazy">
+          <span class="story-cat">Ocean Adventure</span>
+        </div>
+        <div class="story-body">
+          <h3>Underwater Adventure</h3>
+          <p>Colorful fish, magical sea creatures, and coral castles beneath the waves.</p>
+          <button class="story-preview" type="button" data-play-video="underwater"><span class="play">▶</span> Preview Story</button>
+        </div>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -533,37 +652,37 @@ footer h4{font-family:"Fredoka",sans-serif;color:#fff;font-size:1.06rem;margin:0
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="eyebrow">How It Works</span>
-      <h2>Your Child&rsquo;s Movie in 3 Simple Steps</h2>
-      <p>No complicated setup. Just one favorite photo, a name, and a world of imagination — made for busy parents and kids ages 3&ndash;12.</p>
+      <h2>Turn Imagination Into Stories</h2>
+      <p>Three simple steps from a favorite photo to a story your family will treasure — made for busy parents and kids ages 3&ndash;12.</p>
     </div>
     <div class="step-grid">
       <article class="step reveal">
         <p class="step-num">STEP 01</p>
-        <h3>Upload Their Photo</h3>
-        <p>Upload a photo of your child and let the adventure begin.</p>
-        <div class="step-visual upload-mock" aria-hidden="true">
-          <div class="upload-photo"></div>
-          <div class="upload-bar"><i></i></div>
-          <p class="upload-note">One child · face clearly visible · good daylight</p>
+        <h3>Choose Your Idea</h3>
+        <p>Pick the creative experience your child will love — a superhero storybook, a dream-career tale, an animated movie, a song, or a comic.</p>
+        <div class="step-visual pick-mock" aria-hidden="true">
+          <span class="pick sel">🦸 Superhero Storybook</span>
+          <span class="pick">🎬 Superhero Movie</span>
+          <span class="pick">🩺 Dream Career Book</span>
+          <span class="pick">🏰 Magical Kingdom</span>
+          <span class="pick">🎵 Story Song</span>
+          <span class="pick">💬 Comic Book</span>
         </div>
       </article>
       <article class="step reveal">
         <p class="step-num">STEP 02</p>
-        <h3>Personalize Their Adventure</h3>
-        <p>Add their name and choose a magical adventure they&rsquo;ll love.</p>
-        <div class="step-visual pick-mock" aria-hidden="true">
-          <span class="pick sel">🏰 Magical Kingdom</span>
-          <span class="pick">🚀 Space Adventure</span>
-          <span class="pick">🦕 Dinosaur World</span>
-          <span class="pick">🦸 Superhero Adventure</span>
-          <span class="pick">🐢 Underwater Adventure</span>
-          <span class="pick">🌲 Enchanted Forest</span>
+        <h3>Create Your Story</h3>
+        <p>Add one photo of your child and their name, and ekiddy builds the story around them as the hero.</p>
+        <div class="step-visual upload-mock" aria-hidden="true">
+          <div class="upload-photo"></div>
+          <div class="upload-bar"><i></i></div>
+          <p class="upload-note">One photo · their name · their adventure</p>
         </div>
       </article>
       <article class="step reveal">
         <p class="step-num">STEP 03</p>
-        <h3>Watch Their Movie</h3>
-        <p>See your child become the star of their very own animated movie.</p>
+        <h3>Enjoy Your Creation</h3>
+        <p>Read the storybook together, watch the movie as a family, and keep the adventure for birthdays, holidays, and bedtime.</p>
         <div class="step-visual player-mock">
           <button class="player-btn" type="button" data-play-video="space" aria-label="Play a sample adventure video">▶</button>
           <div class="player-progress" aria-hidden="true"><i></i></div>
@@ -654,25 +773,80 @@ footer h4{font-family:"Fredoka",sans-serif;color:#fff;font-size:1.06rem;margin:0
   </div>
 </section>
 
-<!-- ============ WHY ============ -->
+<!-- ============ FEATURE SHOWCASE ============ -->
+<section class="features sky" id="features">
+  <div class="stars" data-stars="70" aria-hidden="true"></div>
+  <div class="particles" data-particles="10" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Feature Showcase</span>
+      <h2>Ways to Create With ekiddy</h2>
+      <p>Storybooks, movies, songs and comics — every creation stars your child, made from their photo and name.</p>
+    </div>
+    <div class="feature-grid">
+      <article class="feature-card reveal">
+        <div class="feature-visual" style="background-image:url(assets/img-2-a4052b0ec9b9.webp)" role="img" aria-label="A child superhero hero with animal friends in front of a glowing magical castle">
+          <span class="feature-tag">✦ From Their Photo</span>
+        </div>
+        <div class="feature-body">
+          <h3>Superhero Storybook</h3>
+          <p>Turn your child&rsquo;s photo into a personalized picture book where they suit up, discover their powers, and save the day — page after magical page.</p>
+          <a class="btn btn-primary" href="https://ekiddy.com/">Explore Storybooks</a>
+        </div>
+      </article>
+      <article class="feature-card reveal">
+        <div class="feature-visual" style="background-image:url(assets/img-4-4000c5eb5f06.webp)" role="img" aria-label="A child hero standing in a glowing cinematic fantasy world">
+          <span class="feature-tag">✦ Animated Movie</span>
+        </div>
+        <div class="feature-body">
+          <h3>Superhero Movie</h3>
+          <p>An animated movie starring your child, with talking characters, a narrator who tells their story, and captions the whole family can follow along with.</p>
+          <a class="btn btn-primary" href="https://ekiddy.com/">Explore Movies</a>
+        </div>
+      </article>
+      <article class="feature-card reveal">
+        <div class="feature-visual" style="background-image:url(assets/img-1-931a0a91934d.webp);background-size:200% 100%;background-position:100% 50%" role="img" aria-label="A child transformed into an animated storybook character">
+          <span class="feature-tag">✦ Photo + Name</span>
+        </div>
+        <div class="feature-body">
+          <h3>Dream Career Storybook</h3>
+          <p>Doctor, astronaut, teacher, firefighter — add their photo and name and watch your child grow into the job they dream about, one chapter at a time.</p>
+          <a class="btn btn-primary" href="https://ekiddy.com/">Explore Career Books</a>
+        </div>
+      </article>
+      <article class="feature-card reveal">
+        <div class="feature-visual" style="background-image:url(assets/img-3-85917b15a127.webp);background-size:300% 200%;background-position:100% 100%" role="img" aria-label="Colorful animated story worlds for songs, comics and picture books">
+          <span class="feature-tag">✦ More Ways to Create</span>
+        </div>
+        <div class="feature-body">
+          <h3>Stories, Songs &amp; Comics</h3>
+          <p>Beyond books and movies, choose a story, picture book, animation, song, or comic — a new creative adventure for every mood and every occasion.</p>
+          <a class="btn btn-primary" href="https://ekiddy.com/">Explore Creations</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY / COMMUNITY ============ -->
 <section class="why sky">
   <div class="stars" data-stars="55" aria-hidden="true"></div>
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow">Why ekiddy</span>
-      <h2>Why Parents Love ekiddy</h2>
-      <p>A gift that isn&rsquo;t another toy — it&rsquo;s a story where their favorite person in the world saves the day.</p>
+      <span class="eyebrow">For Parents &amp; Families</span>
+      <h2>Where Imagination Becomes a Family Story</h2>
+      <p>ekiddy is built for the moments families remember: a child seeing themselves as the hero, a story read together at bedtime, a gift that says &ldquo;this one is yours.&rdquo;</p>
     </div>
     <div class="why-grid">
       <article class="why-card reveal">
         <div class="why-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.4 5 5.8 5c2 0 3.4 1.1 4.2 2.4h4C14.8 6.1 16.2 5 18.2 5c3.4 0 5.4 3.6 3.8 6.7C19.5 16.4 12 21 12 21z" transform="scale(.92) translate(1 0)"/></svg></div>
         <h3>Made Personal</h3>
-        <p>Every adventure feels special because your child becomes the hero — not a side character, the star.</p>
+        <p>Every adventure feels special because your child becomes the hero — not a side character, the star of their own story.</p>
       </article>
       <article class="why-card reveal">
         <div class="why-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2zM19 15l.9 3.1L23 19l-3.1.9L19 23l-.9-3.1L15 19l3.1-.9L19 15zM5 15l.7 2.3L8 18l-2.3.7L5 21l-.7-2.3L2 18l2.3-.7L5 15z"/></svg></div>
         <h3>Imagination Comes Alive</h3>
-        <p>Bring magical worlds and exciting stories to life, from enchanted forests to faraway galaxies.</p>
+        <p>Creativity grows when children see their own ideas, name, and face inside magical worlds — from enchanted forests to faraway galaxies.</p>
       </article>
       <article class="why-card reveal">
         <div class="why-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8s-4.5.2-4.5-2.6C7.5 2.8 12 3.4 12 8zM12 8s4.5.2 4.5-2.6C16.5 2.8 12 3.4 12 8z"/></svg></div>
@@ -681,8 +855,8 @@ footer h4{font-family:"Fredoka",sans-serif;color:#fff;font-size:1.06rem;margin:0
       </article>
       <article class="why-card reveal">
         <div class="why-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></div>
-        <h3>Simple Experience</h3>
-        <p>A straightforward process designed for busy parents — one photo, a name, and an adventure choice.</p>
+        <h3>Simple for Parents</h3>
+        <p>A straightforward process designed for busy parents — one photo, a name, and an adventure choice, created inside your ekiddy account.</p>
       </article>
     </div>
   </div>
@@ -776,10 +950,10 @@ footer h4{font-family:"Fredoka",sans-serif;color:#fff;font-size:1.06rem;margin:0
   <div class="stars" data-stars="80" aria-hidden="true"></div>
   <div class="particles" data-particles="12" aria-hidden="true"></div>
   <div class="wrap reveal">
-    <h2>The Adventure Starts With <span class="grad">One Photo.</span></h2>
-    <p>Give your child a magical experience where they become the hero of their own story.</p>
-    <a class="btn btn-primary" href="https://ekiddy.com/" style="min-height:65px;padding:18px 44px;font-size:1.19rem">✦ Create Their Movie Today</a>
-    <p class="small">Your Child. Their Story. Their Very Own Movie.</p>
+    <h2>Let Their Imagination <span class="grad">Take the Lead.</span></h2>
+    <p>Discover everything your child can create with EKIDDY.</p>
+    <a class="btn btn-primary" href="https://ekiddy.com/" style="min-height:65px;padding:18px 44px;font-size:1.19rem">✦ Start Your Creative Journey</a>
+    <p class="small">Every Child Has a Story Worth Telling.</p>
   </div>
 </section>
 
@@ -793,14 +967,14 @@ footer h4{font-family:"Fredoka",sans-serif;color:#fff;font-size:1.06rem;margin:0
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="logo" href="#top"><span class="star">✦</span><span>e<em>kiddy</em></span></a>
-        <p>Personalized animated adventures where your child becomes the hero — one photo, their name, their story.</p>
+        <p>Personalized stories, picture books, comics and animated movies where your child becomes the hero — one photo, their name, their story.</p>
       </div>
       <div>
         <h4>Explore</h4>
         <ul class="foot-links">
-          <li><a href="#adventures">Watch the Adventures</a></li>
-          <li><a href="#how">How It Works</a></li>
-          <li><a href="#demo">Try the Demo</a></li>
+          <li><a href="#adventures">Explore</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#stories">Stories</a></li>
           <li><a href="#pricing">Pricing</a></li>
         </ul>
       </div>
@@ -830,7 +1004,7 @@ footer h4{font-family:"Fredoka",sans-serif;color:#fff;font-size:1.06rem;margin:0
 </footer>
 
 <div class="sticky-cta">
-  <a class="btn btn-primary" href="https://ekiddy.com/">✦ Create Your Child&rsquo;s Movie</a>
+  <a class="btn btn-primary" href="https://ekiddy.com/">✦ Start Creating</a>
 </div>
 
 <script>
@@ -1102,7 +1276,7 @@ footer h4{font-family:"Fredoka",sans-serif;color:#fff;font-size:1.06rem;margin:0
   /* FAQ */
   var FAQS=[
     {q:"How does personalized movie creation work?",
-     a:"You start on <b>ekiddy.com</b> with your existing account: add one photo of your child, add their name, and choose an adventure — like a superhero journey or a magical kingdom. ekiddy then creates a personalized animated adventure with your child as the hero."},
+     a:"You start on <b>ekiddy.com</b> with your existing account: choose what to create — a superhero storybook, an animated superhero movie with talking characters and a narrator, a dream-career storybook, or a story, picture book, animation, song, or comic — then add one photo of your child and their name. ekiddy builds the adventure around them as the hero."},
     {q:"What photo should I upload?",
      a:"One child in the photo, with their <b>face clearly visible</b>. Head-to-waist or full body works best, in <b>good daylight</b>. JPG, PNG, or WebP files up to <b>15 MB</b> are accepted. A clear, recent, smiling photo gives the best result."},
     {q:"Can I include my child's name?",
